@@ -1,0 +1,21 @@
+# List banana
+fruits = ["Apple", "Banana", "Mango", "Orange"]
+
+# List print karna
+print(fruits)
+
+# List ke elements access karna
+print(fruits[0])
+
+# List mein item add karna
+fruits.append("Grapes")
+
+# Item remove karna
+fruits.remove("Banana")
+
+# List ki length
+print(len(fruits))
+
+# Loop se list print karna
+for fruit in fruits:
+    print(fruit)
