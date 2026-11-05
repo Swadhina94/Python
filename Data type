@@ -1,0 +1,12 @@
+num = float(input())
+
+int_num = int(num)
+str_num = str(num)
+bool_num = bool(int_num)
+
+print(int_num)
+print(type(int_num))
+print(str_num)
+print(type(str_num))
+print(bool_num)
+print(type(bool_num))
