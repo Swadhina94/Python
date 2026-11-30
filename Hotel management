@@ -1,0 +1,72 @@
+
+class Hotel:
+    hotel_name = "Grand Palace"
+    total_rooms = 20
+    booked_rooms = 0
+
+    def __init__(self, name, roomnumber, days):
+        if Hotel.booked_rooms >= Hotel.total_rooms:
+            print("No rooms available")
+            self.booked = False
+            return
+
+        self.name = name
+        self.roomnumber = roomnumber
+        self.days = days
+        self.booked = True
+
+        Hotel.booked_rooms += 1
+
+    def calculate_bill(self):
+        if self.booked:
+            return self.days * 2000
+        return 0
+
+    def cancel_booking(self):
+        if self.booked:
+            Hotel.booked_rooms -= 1
+            self.booked = False
+            print("Booking cancelled successfully")
+        else:
+            print("No active booking to cancel")
+
+    @classmethod
+    def change_hotel_name(cls, new):
+        cls.hotel_name = new
+
+    @classmethod
+    def available_rooms(cls):
+        print("Available rooms:", cls.total_rooms - cls.booked_rooms)
+
+    @classmethod
+    def total_booked(cls):
+        print("Total booked:", cls.booked_rooms)
+
+    def show_bill(self):
+        if self.booked:
+            print("Hotel name:", Hotel.hotel_name)
+            print("Customer name:", self.name)
+            print("Room number:", self.roomnumber)
+            print("Total bill: ₹", self.calculate_bill())
+
+
+# Changing hotel name
+Hotel.change_hotel_name("OYO")
+
+# Creating multiple objects
+p1 = Hotel("Rahul", 101, 3)
+p2 = Hotel("Priya", 102, 2)
+p3 = Hotel("Arun", 103, 5)
+
+# Display bills
+p1.show_bill()
+p2.show_bill()
+p3.show_bill()
+
+# Cancel booking
+p2.cancel_booking()
+
+# Display hotel details
+print("Hotel:", Hotel.hotel_name)
+Hotel.available_rooms()
+Hotel.total_booked()
