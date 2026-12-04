@@ -69,4 +69,64 @@ python(input("which language do you want choose "),input("at what time"))
 def fun(a,b,c,d,e):
     return f'average of {a},{b},{c},{d},{e} is {(a+b+c+d+e)/5}'
 print(fun(int(input('enter 1st number')),int(input('enter 2nd number')),int(input('enter 3rd number')),int(input('enter 4th number')),int(input('enter 5th number'))))
-'''    
+'''
+
+'''
+class Company:
+    def __init__(self,name,loc,no_employees):
+        self.name=name
+        self.loc=loc
+        self.no_employees=no_employees
+class Employee(Company):
+    def __init__(self,name,loc,no_employees,address,mobile):
+        super(Employee,self).__init__(name,loc,no_employees)
+
+        self.address=address
+        self.mobile=mobile
+ob=Employee('Patil','Hyd',12,'Ameerpet',12345)
+print(ob.loc,ob.mobile)
+'''
+
+'''
+n=input()
+m=input()
+
+if len(n)==len(m):
+    for i in n:
+        if i not in m:
+            print("Panagram")
+            break
+        else:
+            m=m.replace(i, '',1)
+    else:
+        print("Anagram")
+            
+else:
+    print("Panagram")
+
+'''
+def 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+0
