@@ -1,0 +1,37 @@
+class BankAccount:
+def init(self):
+self.account_holder=input("Enter name")
+self.account_number=int(input("Enter Account Number"))
+self.balance=int(input("Enter balance:- "))
+def deposit(self):
+self.amount=int(input("Enter deposit amount"))
+if self.amount<=0:
+print("Invalid amount")
+else:
+self.balance+=self.amount
+def withdraw(self):
+self.amount=int(input("Enter withdraw amount "))
+if 0< self.amount <= self.balance:
+self.balance-=self.amount
+else:
+print("invalid amount")
+def show_balance(self):
+print("Name :",self.account_holder)
+print("Account number :",self.account_number)
+print("Balance :",self.balance)
+
+class SavingsAccount(BankAccount):
+def init(self,):
+super().init()
+self.interest_rate=int(input("Enter interest rate:-"))
+def calculate_interest(self):
+self.interest=(self.balance*self.interest_rate)/100
+def show_balance(self):
+super().show_balance()
+print("interest rate ",float(self.interest_rate))
+print("interest",self.interest)
+obj= SavingsAccount()
+obj.deposit()
+obj.withdraw()
+obj.calculate_interest()
+obj.show_balance()
