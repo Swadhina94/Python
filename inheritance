@@ -1,0 +1,27 @@
+
+class employee:
+    def __init__(self):
+        self.name=input("Enter Employee name :-")
+        self.id=int(input("Enter Employee ID :- "))
+        self.salary=int(input("Enter salary :-"))
+    def show_details(self):
+        print("Employee name :- ",self.name)
+        print("Employee ID :- ",self.id)
+        print("Salary :- ",self.salary)
+    def work(self):
+        print("Employee is working")
+class manager(employee):
+    def __init__(self):
+        super().__init__()
+        self.department=input("enter your department :- ")
+    def work(self):
+        super().work()
+        print("Manager is managing the team")
+    def show_details(self):
+        super().show_details()
+        print("Department name :- ",self.department)
+
+    
+s1=manager()
+s1.show_details()
+s1.work()
