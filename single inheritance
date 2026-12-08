@@ -1,0 +1,111 @@
+#single inheritance
+#1
+'''
+class vehicle:
+    def start(self):
+        print("vehicle")
+class car(vehicle):
+    def drive(self):
+        print("car")
+obj=car()
+obj.start()
+obj.drive()
+'''
+#2
+'''
+class BankAccount:
+    def __init__(self):
+        self.account_holder=input("Enter name")
+        self.account_number=int(input("Enter Account Number"))
+        self.balance=int(input("Enter balance:- "))
+    def deposit(self):
+        self.amount=int(input("Enter deposit amount"))
+        if self.amount<=0:
+            print("Invalid amount")
+        else:
+            self.balance+=self.amount
+    def withdraw(self):
+        self.amount=int(input("Enter withdraw amount "))
+        if 0< self.amount <= self.balance:
+            self.balance-=self.amount
+        else:
+            print("invalid amount")
+    def show_balance(self):
+        print("Name :",self.account_holder)
+        print("Account number :",self.account_number)
+        print("Balance :",self.balance)
+        
+class SavingsAccount(BankAccount):
+    def __init__(self,):
+        super().__init__()
+        self.interest_rate=int(input("Enter interest rate:-"))
+    def calculate_interest(self):
+        self.interest=(self.balance*self.interest_rate)/100
+    def show_balance(self):
+        super().show_balance()
+        print("interest rate ",float(self.interest_rate))
+        print("interest",self.interest)
+obj= SavingsAccount()
+obj.deposit()
+obj.withdraw()
+obj.calculate_interest()
+obj.show_balance()
+'''
+#3 Employee 
+'''
+class employee:
+    def __init__(self):
+        self.name=input("Enter Employee name :-")
+        self.id=int(input("Enter Employee ID :- "))
+        self.salary=int(input("Enter salary :-"))
+    def show_details(self):
+        print("Employee name :- ",self.name)
+        print("Employee ID :- ",self.id)
+        print("Salary :- ",self.salary)
+    def work(self):
+        print("Employee is working")
+class manager(employee):
+    def __init__(self):
+        super().__init__()
+        self.department=input("enter your department :- ")
+    def work(self):
+        super().work()
+        print("Manager is managing the team")
+    def show_details(self):
+        super().show_details()
+        print("Department name :- ",self.department)
+
+    
+s1=manager()
+s1.show_details()
+s1.work()
+'''
+#4.Vehicle 
+'''
+class Vehicle :
+    def __init__(self):
+        self.name=input("Enter vehicle name :-")
+        self.registration =int(input("Enter registration number"))
+        self.day=int(input("How many days do you want? :- "))
+    def calculate_rent(self):
+        self.total=self.day*1000
+    def show_details(self):
+        print("Vehicle name :- ",self.name)
+        print("registration number :-",self.registration)
+        print(f"For {self.day } you want ")
+        print("Total bill :-",self.total)
+        
+class Car(Vehicle):
+    def __init__(self):
+        super().__init__()
+        self.car_type = input("Enter car type: ")
+    def calculate_rent(self):
+        super().calculate_rent()
+        self.total-= self.total/10
+    def show_details(self):
+        super().show_details()
+        print("After discount totalamount :",self.total)
+obj=Car()
+obj.calculate_rent()
+obj.show_details()
+'''
