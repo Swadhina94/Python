@@ -1,4 +1,4 @@
-
+#1
 class employee:
     def __init__(self):
         self.name=input("Enter Employee name :-")
@@ -20,8 +20,26 @@ class manager(employee):
     def show_details(self):
         super().show_details()
         print("Department name :- ",self.department)
-
+#2
     
 s1=manager()
 s1.show_details()
 s1.work()
+
+
+class Father:
+    def show(self):
+        print("Father class")
+        super().show()
+
+class Mother:
+    def show(self):
+        print("Mother class")
+
+class Child(Father, Mother):
+    def show(self):
+        print("Child class")
+        super().show()
+
+obj = Child()
+obj.show()
