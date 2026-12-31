@@ -321,3 +321,14 @@ else:
     * Average
     * Poor
 '''    
+years = int(input())
+rating = input()
+
+if years >= 5 and rating == "Excellent":
+    print("Bonus: ₹50,000")
+elif years >= 3 and rating == "Good":
+    print("Bonus: ₹30,000")
+elif years >= 3 and rating == "Average":
+    print("Bonus: ₹10,000")
+else:
+    print("No Bonus")
